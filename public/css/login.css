@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+:root{
+    --color-principal:#0083c6;
+    --color-secundario:#01334c;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    font-family: "Montserrat", sans-serif;
+    background-color: white;
+}
+
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.form-container {
+    min-width: 680px;
+    z-index: 2;
+    /* display: none; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* width: 35%; */
+    background-color: white;
+    padding: 20px;
+    position: relative;
+    animation: login 1s ease-in-out;
+}
+@keyframes login {
+    0% {
+        opacity: 0;
+        transform: translateY(-100vh);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px); 
+    }
+}
+.form{
+    margin: 0 auto;
+    max-width: 295px;
+}
+.logo{
+    animation: logo 1.2s ease-in-out;
+}
+@keyframes logo {
+    from{
+        transform: translateY(170px);
+    }
+    to{
+        transform: translateY(0px);
+    }
+}
+.logo img {
+    width: 200px;
+    /* margin-bottom: 20px; */
+    transition: 0.2s ease-in-out;
+}
+#modulo:focus{
+    outline: none !important;
+}
+.login-form {
+    background-color: white;
+    width: 80%;
+    max-width: 400px;
+    padding: 40px 30px 40px 30px;
+    text-align: center;
+    border-top: 3px solid var(--color-principal);
+    border-bottom: none;
+    animation: form 1.2s ease-in-out;
+    position: relative; 
+    overflow: hidden; 
+}
+@keyframes form {
+    from{
+        transform: translateY(-50px);
+    }
+    to{
+        transform: translateY(0px);
+    }
+}
+
+label{
+    font-weight: 500;
+    color: #656262;
+    width: 100%;
+}
+#modulo{
+    border: none;
+    width: 100%;
+    padding: 13px 13px 13px 0;
+    border: 2px solid var(--color-principal);
+    /* border: 1px solid #006492; */
+    /* border-radius: 25px; */
+}
+.login-form h2 {
+    font-weight: 700;
+    font-family: "Poppins";
+    margin-bottom: 20px;
+    font-size: 40px;
+    color: var(--color-principal);
+}
+
+.input-group {
+    margin-bottom: 15px;
+    position: relative;
+    text-align: left;
+}
+.input-group input {
+    border: none;
+    margin-top: 5px;
+    width: 100%;
+    padding: 13px;
+    border: 2px solid var(--color-principal);
+    font-size: 16px;
+    outline: none;
+}
+
+.password-wrapper {
+    position: relative;
+    /* display: flex;
+    align-items: center; */
+}
+
+.password-wrapper input {
+    width: 100%;
+}
+
+.password-wrapper i {
+    position: absolute;
+    top: 71%;
+    right: 16px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--color-principal);
+    transition: color 0.3s;
+}
+
+button {
+    padding: 13px 25px;
+    background-color: var(--color-principal);
+    color: #fff;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s ease-in-out;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+/* .background {
+    overflow: hidden;
+    width: 100%;
+    height: 100vh;    
+} */
+
+/* .background img {
+    right: 0;
+    position: absolute;
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    object-fit: cover;
+} */
+.img_fondo {
+    right: 0;
+    position: absolute;
+    width: 100%;
+    /* max-width: 2000px; */
+    height: 100%;
+    object-fit: cover;
+}
+/* boton 4k */
+.button_interactivo {
+    margin: 40px auto 0 auto;
+    font-size: 17px;
+    font-weight: 500;
+    border: none;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
+}
+/* footer */
+.footer {
+    max-height: 63px;
+    height: 100%;
+    padding: 20px 0;
+    background-color: var(--color-secundario);
+    bottom: 0;
+    position: absolute;
+    width: 100%;
+}
+/* mensaje de error */
+.mensaje-error {
+    color: red;
+    font-size: 14px;
+    margin: 10px 0;
+    background-color: #ffe6e6;
+    padding: 10px;
+    border: 1px solid #ff4d4d;
+    text-align: center;
+}
+
+@media screen and (max-width: 390px){
+    .form-container{
+        height: 100%;
+    }
+    .img_fondo{
+       display: none;
+    }
+}
+@media screen and (max-width: 1550px){
+    .form-container{
+        min-width: 500px;
+    }
+    .logo img{
+        width: 170px;
+        margin-bottom: 0;
+    }
+    .login-form h2{
+        font-size: 24px;
+    }
+    .login-form{
+        width: 58%;
+    }
+    .login-form{
+        padding: 20px 15px;
+    }
+    .input-group{
+        margin-bottom: 10px;
+    }
+    label{
+        font-size: 15px;
+    }
+    .button_interactivo{
+        font-size: 15px;
+    }
+}

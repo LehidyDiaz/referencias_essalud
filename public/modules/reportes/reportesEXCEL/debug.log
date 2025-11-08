@@ -1,0 +1,545 @@
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-24
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND DATE(pt.fecha_emision) <= :fechaHasta GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-24
+    [:fechaHasta] => 2024-12-28
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND DATE(pt.fecha_emision) <= :fechaHasta GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-24
+    [:fechaHasta] => 2024-12-26
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-25
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    -- Count total entries for this ticket/person
+    COUNT(*) AS cantidad_pasajes,
+    -- Sum the total value
+    SUM(DISTINCT pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL
+GROUP BY 
+    pt.num_boleto,
+    pt.nombre_apellido
+ORDER BY 
+    MIN(pt.fecha_emision) ASC,
+    pt.num_boleto ASC ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    MIN(pt.num_boleto) AS num_boleto,
+    pt.nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    -- Suma total de pasajes para la misma persona
+    SUM(COALESCE(c.cant_pasajes, 1)) AS cantidad_pasajes,
+    -- Suma total de valores para la misma persona
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL
+GROUP BY 
+    pt.nombre_apellido
+ORDER BY 
+    MIN(pt.fecha_emision) ASC GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND DATE(pt.fecha_emision) <= :fechaHasta GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-11
+    [:fechaHasta] => 2024-12-22
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND cd.descripcion IN (:hospital0, :hospital1, :hospital2, :hospital3, :hospital4, :hospital5, :hospital6) ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-11
+    [:hospital0] => H. N. EDGARDO REBAGLIATI MARTINS
+    [:hospital1] => H. N. GUILLERMO ALMENARA IRIGOYEN
+    [:hospital2] => H. N. ALBERTO SABOGAL SOLOGUREN
+    [:hospital3] => HOSP II ANGAMOS
+    [:hospital4] => INST. NACIONAL DEL CORAZON - INCOR
+    [:hospital5] => CENTROS DE HEMODIALISIS
+    [:hospital6] => HOSP II EMERGENCIAS GRAU
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND DATE(pt.fecha_emision) <= :fechaHasta AND cd.descripcion IN (:hospital0, :hospital1, :hospital2, :hospital3, :hospital4, :hospital5, :hospital6) ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-11
+    [:fechaHasta] => 2024-12-25
+    [:hospital0] => H. N. EDGARDO REBAGLIATI MARTINS
+    [:hospital1] => H. N. GUILLERMO ALMENARA IRIGOYEN
+    [:hospital2] => H. N. ALBERTO SABOGAL SOLOGUREN
+    [:hospital3] => HOSP II ANGAMOS
+    [:hospital4] => INST. NACIONAL DEL CORAZON - INCOR
+    [:hospital5] => CENTROS DE HEMODIALISIS
+    [:hospital6] => HOSP II EMERGENCIAS GRAU
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND cd.descripcion IN (:hospital0, :hospital1, :hospital2, :hospital3, :hospital4, :hospital5, :hospital6) ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-20
+    [:hospital0] => H. N. EDGARDO REBAGLIATI MARTINS
+    [:hospital1] => H. N. GUILLERMO ALMENARA IRIGOYEN
+    [:hospital2] => H. N. ALBERTO SABOGAL SOLOGUREN
+    [:hospital3] => HOSP II ANGAMOS
+    [:hospital4] => INST. NACIONAL DEL CORAZON - INCOR
+    [:hospital5] => CENTROS DE HEMODIALISIS
+    [:hospital6] => HOSP II EMERGENCIAS GRAU
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND cd.descripcion IN (:hospital0, :hospital1, :hospital2, :hospital3, :hospital4, :hospital5, :hospital6) ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-11
+    [:hospital0] => H. N. EDGARDO REBAGLIATI MARTINS
+    [:hospital1] => H. N. GUILLERMO ALMENARA IRIGOYEN
+    [:hospital2] => H. N. ALBERTO SABOGAL SOLOGUREN
+    [:hospital3] => HOSP II ANGAMOS
+    [:hospital4] => INST. NACIONAL DEL CORAZON - INCOR
+    [:hospital5] => CENTROS DE HEMODIALISIS
+    [:hospital6] => HOSP II EMERGENCIAS GRAU
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND cd.descripcion IN (:hospital0, :hospital1) ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-11
+    [:hospital0] => HOSP. I FELIX TORREALVA GUTIERREZ
+    [:hospital1] => HOSP. IV AUGUSTO HERNANDEZ MENDOZA
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND cd.descripcion LIKE :sede GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-12
+    [:sede] => %LIMA%
+)
+
+SQL: SELECT 
+    MIN(pt.fecha_emision) AS fecha_emision,
+    pt.num_boleto,
+    MIN(pt.nombre_apellido) AS nombre_apellido,
+    MIN(cd.descripcion) AS hospital,
+    MIN(pt.fecha_cita) AS fecha_cita,
+    1 AS tipo_atencion,
+    COALESCE(MIN(c.cant_pasajes), COUNT(pt.num_boleto)) AS cantidad_pasajes,
+    SUM(pt.valor) AS valor
+FROM 
+    pasajes_transporte pt
+    LEFT JOIN pacientes p ON pt.DNI = p.n_documento
+    LEFT JOIN cita c ON DATE(c.f_cita) = DATE(pt.fecha_cita)
+    LEFT JOIN referencia r ON r.id = c.id_referencias
+    LEFT JOIN centros_destino cd ON cd.id = r.ccaa_destino
+WHERE 
+    pt.fecha_emision IS NOT NULL AND DATE(pt.fecha_emision) >= :fechaDesde AND cd.descripcion LIKE :sede GROUP BY pt.num_boleto ORDER BY pt.fecha_emision ASC, pt.nombre_apellido ASC
+Params: Array
+(
+    [:fechaDesde] => 2024-12-12
+    [:sede] => %ICA%
+)
+

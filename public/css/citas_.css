@@ -1,0 +1,94 @@
+:root{
+    --color-principal:#0083c6;
+    --color-base: #083D55;
+    --color-secundario:#042c3f;
+}
+body {
+    background-color: #f8f9fa;
+}
+
+.title {
+    font-weight: bold;
+    color: #000;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.fecha {
+    font-weight: bold;
+    color: #333;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Estilo para las secciones de formulario */
+.form-section {
+    border: 1px solid #ddd;
+    padding: 12px; /* Reducido ligeramente para ajustar espacio */
+    margin-bottom: 1rem;
+    background-color: #fff;
+}
+
+/* Estilo uniforme para los cuadros de texto sin contorno */
+.form-control {
+    background-color: #e0e0e0; /* Color de fondo ajustado */
+    border: none; /* Sin borde */
+    height: 2.5rem; /* Tamaño más grande */
+    color: #6c757d;
+    border-radius: 0;
+    margin-bottom: 0.2rem; /* Reducido para juntar más los cuadros */
+    padding: 0.5rem 0.75rem; /* Ajuste de relleno interno para legibilidad */
+}
+
+/* Estilo para la etiqueta de campos */
+.form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 0.2rem; /* Reducido para acercar las etiquetas a los cuadros */
+}
+
+/* Línea divisoria */
+.linea-divisoria {
+    border-top: 3px solid var(--color-base);
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+hr{
+    opacity: 1 !important;
+}
+/* Botones */
+.btn-block {
+    height: 2.5rem;
+    width: 100%;
+    background-color: #007bff;
+    border: none;
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+}
+/* Estilos para el cuadro del mensaje */
+.alert-message {
+    display: none; /* Ocultar inicialmente */
+    background-color: #ffefc1; /* Fondo amarillo claro */
+    color: #000; /* Texto negro */
+    border: 1px solid #ffc107; /* Borde amarillo */
+    border-radius: 5px; /* Bordes redondeados */
+    padding: 10px; /* Espaciado interno */
+    font-size: 12px; /* Tamaño de fuente */
+    font-family: Arial, sans-serif; /* Fuente general */
+    line-height: 1.5; /* Altura de línea */
+    text-transform: uppercase; /* Texto en mayúsculas */
+    position: fixed; /* Posición fija en pantalla */
+    top: 10px; /* Espaciado desde la parte superior */
+    right: 10px; /* Espaciado desde la parte derecha */
+    z-index: 1000; /* Prioridad sobre otros elementos */
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.2); /* Sombra */
+}
+
+.alert-message strong {
+    font-weight: bold;
+    color: #d9534f; /* Resaltar texto importante en rojo */
+}
+
+
